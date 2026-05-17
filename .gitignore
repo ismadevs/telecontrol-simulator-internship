@@ -1,0 +1,55 @@
+# =====================
+# .NET / ASP.NET Backend
+# =====================
+
+# Output del compilatore
+**/bin/
+**/obj/
+
+# File di debug
+*.pdb
+
+# Cache del compilatore
+*.cache
+*AssemblyInfo.cs
+*AssemblyInfoInputs.cache
+*.sourcelink.json
+*.sourcelink.json
+
+# =====================
+# React / Node Frontend
+# =====================
+
+# Dipendenze npm (si reinstallano con npm install)
+**/node_modules/
+
+# Build del frontend
+**/build/
+**/dist/
+
+# Artefatti del runtime container (bind mount da docker-compose-local.yml)
+/dist/
+
+# File di ambiente locali
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# =====================
+# Sistema operativo
+# =====================
+
+# macOS
+.DS_Store
+.AppleDouble
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# =====================
+# VS Code
+# =====================
+.vscode/

@@ -1,0 +1,151 @@
+/* RESET E IMPOSTAZIONI GLOBALI */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; 
+}
+
+body {
+  font-family: 'Wix Madefor Text', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #ffffff;
+  color: #1a1a1a;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ─── TITOLO APP (PCR Agent) ─── */
+.app-title {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #1a1a1a;
+  letter-spacing: -0.01em;
+  z-index: 100; 
+  display: none;
+}
+
+/* LAYOUT CENTRALE (L'impalcatura a 3 colonne) */
+
+/* Wrapper a tutto schermo (100% viewport) usato solo per centrare il contenitore */
+.app-wrapper {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Il vero "Monitor" dell'app che contiene le 3 colonne */
+.app-container {
+  width: 95vw;
+  height: 95vh;
+  border: 1px solid #e8e8e8;
+  border-radius: 16px; 
+  display: flex;
+  overflow: hidden;  
+}
+
+/* Classe base assegnata a tutte e 3 le colonne */
+.panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 24px;
+}
+
+/* Proporzioni Flexbox: 
+   Sidebar ha flex:1, gli altri flex:2. 
+   Significa che lo spazio totale (5 parti) è diviso in 20% - 40% - 40%. */
+.panel--sidebar { flex: 1; min-width: 0; }
+.panel--center  { flex: 2; }
+.panel--right   { flex: 2; }
+
+/* Linee divisorie verticali tra un pannello e l'altro */
+.panel-divider {
+  width: 1px;
+  margin: 20px 0;      
+  background-color: #ebebeb;
+  flex-shrink: 0; 
+}
+
+/* INTESTAZIONI DEI PANNELLI */
+.panel__header {
+  display: flex;
+  align-items: center;
+  gap: 8px; 
+  color: #1a1a1a;
+  margin-top: 0;
+  margin-bottom: 20px; 
+}
+
+/* Uniforma i titoli per tutti i pannelli */
+.panel__header h2, 
+.panel__header span { 
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0;
+  line-height: 1; 
+}
+
+/* Area di contenuto sotto l'header (es. liste o form) */
+.panel__content {
+  flex: 1; 
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto; 
+  text-align: center;
+}
+
+/* Messaggio di default quando non è selezionato nulla */
+.panel__placeholder {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888888;
+  font-size: 13px;
+  margin-right: 10px;
+}
+
+/* SNACKBAR GLOBALE (Lifting State Up)- Questa notifica è stata spostata nel componente <App /> per farla fluttuare libera sopra l'intera interfaccia, slegata dai pannelli. */
+.snackbar {
+  visibility: hidden; /* Nascosta di default */
+  min-width: 280px;
+  border-radius: 12px;
+  padding: 16px 20px;
+  position: fixed;   
+  z-index: 9999 !important;    
+  left: 30px;        
+  bottom: 0px;       
+  font-family: 'Wix Madefor Text', sans-serif;
+  font-size: 14px;
+  font-weight: 600;  
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15); 
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+}
+
+/* Classe aggiunta tramite stato React (visibile = true) per farla apparire */
+.snackbar--show {
+  visibility: visible;
+  opacity: 1;
+  bottom: 30px; 
+}
+
+/* ─── TEMA: SUCCESSO ─── */
+.snackbar--successo {
+  background-color: #1ad756; /* Verde "flat" brillante */
+  color: #ffffff;
+  border: none; 
+}
+
+/* ─── TEMA: ERRORE ─── */
+.snackbar--errore {
+  background-color: #f42634; /* Rosso d'emergenza "flat" */
+  color: #ffffff;
+  border: none;
+}

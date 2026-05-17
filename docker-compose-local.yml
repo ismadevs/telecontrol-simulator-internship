@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  pcr-db:
+    image: postgres:16-alpine
+    container_name: pcr-postgres-container
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: YOUR_USER
+      POSTGRES_PASSWORD: YOUR_PASSWORD
+      POSTGRES_DB: pcragentdb
+    ports:
+      - "5433:5432"
+    volumes:
+      - pcrdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d pcragentdb"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  pcr-backend:
+    # Il Dockerfile del backend incorpora anche la build del frontend
+    # (stage frontend-build) tramite additional_contexts e copia i file
+    # statici in /app/dist/wwwroot nel runtime image.
+    build:
+      context: ./software/sources/pcr-agent-backend
+      dockerfile: Dockerfile
+      additional_contexts:
+        frontend: ./software/sources/pcr-agent-frontend
+    container_name: pcr-backend-container
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:5096
+      ConnectionStrings__DefaultConnection: "Host=pcr-db;Port=5432;Database=pcragentdb;Username=postgres;Password=ismapostgres"
+    ports:
+      - "5096:5096"
+    volumes:
+      # Bind mount: l'entrypoint del container sincronizza /build/dist → /app/dist
+      # all'avvio, quindi gli artefatti compilati sono visibili sull'host in ./dist.
+      - ./dist:/app/dist
+    depends_on:
+      pcr-db:
+        condition: service_healthy
+
+volumes:
+  pcrdata:

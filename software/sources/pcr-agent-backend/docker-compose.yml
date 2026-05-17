@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  pcr-db:
+    image: postgres:16-alpine
+    container_name: pcr-postgres-container
+    restart: always
+    environment:
+      POSTGRES_USER: YOUR_USER
+      POSTGRES_PASSWORD: YOUR_PASSWORD
+      POSTGRES_DB: pcragentdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - pcrdata:/var/lib/postgresql/data
+
+volumes:
+  pcrdata:

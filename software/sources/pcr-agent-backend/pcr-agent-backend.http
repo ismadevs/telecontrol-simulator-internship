@@ -1,0 +1,6 @@
+@pcr_agent_backend_HostAddress = http://localhost:5096
+
+GET {{pcr_agent_backend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
